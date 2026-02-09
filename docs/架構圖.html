@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamlit Dashboard 架構圖</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Streamlit Dashboard 專案架構圖</h1>
+        
+        <div class="info-box">
+            <strong>專案目標：</strong>提供一個完整的 Streamlit Dashboard 學習範本，幫助開發者快速上手 Streamlit 和 Dashboard 開發。
+        </div>
+
+        <h2>1. 系統架構圖</h2>
+        <div class="mermaid">
+            graph TB
+                A[使用者] -->|互動| B[Streamlit App]
+                B -->|載入資料| C[DataLoader]
+                B -->|分析資料| D[StockAnalyzer]
+                C -->|讀取| E[CSV檔案]
+                C -->|讀取| F[JSON檔案]
+                C -->|查詢| G[SQLite資料庫]
+                C -->|產生| H[測試資料]
+                D -->|計算| I[技術指標]
+                D -->|分析| J[情緒分析]
+                D -->|產生| K[交易信號]
+                B -->|顯示| L[Plotly圖表]
+                B -->|顯示| M[資料表格]
+                B -->|顯示| N[統計資訊]
+                
+                style A fill:#3498db,stroke:#2980b9,color:#fff
+                style B fill:#2ecc71,stroke:#27ae60,color:#fff
+                style C fill:#f39c12,stroke:#e67e22,color:#fff
+                style D fill:#e74c3c,stroke:#c0392b,color:#fff
+        </div>
+
+        <h2>2. 資料流程圖</h2>
+        <div class="mermaid">
+            flowchart LR
+                A[原始資料] -->|DataFrame| B[資料載入]
+                B -->|驗證| C{資料格式正確?}
+                C -->|是| D[資料處理]
+                C -->|否| E[錯誤處理]
+                D -->|計算指標| F[技術分析]
+                F -->|視覺化| G[圖表顯示]
+                F -->|產生信號| H[交易建議]
+                
+                style A fill:#3498db,stroke:#2980b9,color:#fff
+                style D fill:#2ecc71,stroke:#27ae60,color:#fff
+                style F fill:#f39c12,stroke:#e67e22,color:#fff
+                style G fill:#e74c3c,stroke:#c0392b,color:#fff
+        </div>
+
+        <h2>3. 模組結構圖</h2>
+        <div class="mermaid">
+            graph TD
+                A[app.py<br/>主應用程式] --> B[src/data_loader.py<br/>資料載入模組]
+                A --> C[src/stock_analyzer.py<br/>股票分析模組]
+                
+                B --> B1[load_csv<br/>載入CSV]
+                B --> B2[load_json<br/>載入JSON]
+                B --> B3[load_sqlite<br/>載入SQLite]
+                B --> B4[create_sample_data<br/>產生測試資料]
+                
+                C --> C1[calculate_ma<br/>計算移動平均]
+                C --> C2[calculate_rsi<br/>計算RSI]
+                C --> C3[calculate_macd<br/>計算MACD]
+                C --> C4[analyze_sentiment<br/>情緒分析]
+                C --> C5[generate_trading_signal<br/>產生交易信號]
+                
+                D[tests/] --> D1[test_data_loader.py]
+                D --> D2[test_stock_analyzer.py]
+                
+                style A fill:#3498db,stroke:#2980b9,color:#fff
+                style B fill:#2ecc71,stroke:#27ae60,color:#fff
+                style C fill:#f39c12,stroke:#e67e22,color:#fff
+                style D fill:#e74c3c,stroke:#c0392b,color:#fff
+        </div>
+
+        <h2>4. 類別關係圖</h2>
+        <div class="mermaid">
+            classDiagram
+                class DataLoader {
+                    +load_csv(file_path) DataFrame
+                    +load_json(file_path) DataFrame
+                    +load_sqlite(db_path, query) DataFrame
+                    +auto_load(file_path) DataFrame
+                    +create_sample_data(rows) DataFrame
+                }
+                
+                class StockAnalyzer {
+                    +calculate_ma(df, period) Series
+                    +add_ma_to_df(df, periods) DataFrame
+                    +calculate_rsi(df, period) Series
+                    +add_rsi_to_df(df) DataFrame
+                    +calculate_macd(df) Dict
+                    +add_macd_to_df(df) DataFrame
+                    +analyze_sentiment(news_data) DataFrame
+                    +generate_trading_signal(df) DataFrame
+                    +get_statistics(df) DataFrame
+                }
+                
+                class StreamlitApp {
+                    +load_data() DataFrame
+                    +display_charts() void
+                    +display_analysis() void
+                }
+                
+                StreamlitApp --> DataLoader : 使用
+                StreamlitApp --> StockAnalyzer : 使用
+                StockAnalyzer --> DataLoader : 依賴
+        </div>
+
+        <h2>5. 資料結構圖</h2>
+        <div class="mermaid">
+            erDiagram
+                STOCK_DATA {
+                    date datetime
+                    open_price float
+                    high_price float
+                    low_price float
+                    close_price float
+                    volume int
+                }
+                
+                INDICATORS {
+                    date datetime
+                    ma5 float
+                    ma20 float
+                    rsi float
+                    macd float
+                    macd_signal float
+                    macd_histogram float
+                }
+                
+                SENTIMENT {
+                    sentiment float
+                    positive int
+                    negative int
+                    neutral int
+                    total int
+                }
+                
+                TRADING_SIGNAL {
+                    signal string
+                    confidence float
+                    buy_signals float
+                    sell_signals float
+                    rsi float
+                    macd_cross bool
+                }
+                
+                STOCK_DATA ||--o{ INDICATORS : "計算"
+                STOCK_DATA ||--|| SENTIMENT : "分析"
+                STOCK_DATA ||--|| TRADING_SIGNAL : "產生"
+        </div>
+
+        <h2>6. 執行流程圖</h2>
+        <div class="mermaid">
+            sequenceDiagram
+                participant U as 使用者
+                participant A as Streamlit App
+                participant D as DataLoader
+                participant S as StockAnalyzer
+                participant P as Plotly
+                
+                U->>A: 選擇資料來源
+                A->>D: 載入資料
+                D->>D: 讀取檔案/資料庫
+                D-->>A: 返回 DataFrame
+                A->>S: 計算技術指標
+                S->>S: 計算 MA/RSI/MACD
+                S-->>A: 返回指標 DataFrame
+                A->>S: 分析情緒
+                S-->>A: 返回情緒 DataFrame
+                A->>S: 產生交易信號
+                S-->>A: 返回信號 DataFrame
+                A->>P: 繪製圖表
+                P-->>A: 返回圖表物件
+                A-->>U: 顯示 Dashboard
+        </div>
+
+        <h2>7. 測試架構圖</h2>
+        <div class="mermaid">
+            graph LR
+                A[測試框架<br/>pytest] --> B[test_data_loader.py]
+                A --> C[test_stock_analyzer.py]
+                
+                B --> B1[test_load_csv]
+                B --> B2[test_load_json]
+                B --> B3[test_create_sample_data]
+                B --> B4[test_load_nonexistent_file]
+                
+                C --> C1[test_calculate_ma]
+                C --> C2[test_calculate_rsi]
+                C --> C3[test_calculate_macd]
+                C --> C4[test_analyze_sentiment]
+                C --> C5[test_generate_trading_signal]
+                
+                style A fill:#3498db,stroke:#2980b9,color:#fff
+                style B fill:#2ecc71,stroke:#27ae60,color:#fff
+                style C fill:#f39c12,stroke:#e67e22,color:#fff
+        </div>
+
+        <div class="info-box">
+            <h3>📝 說明</h3>
+            <ul>
+                <li><strong>DataFrame 核心</strong>：所有資料處理都基於 pandas DataFrame</li>
+                <li><strong>模組化設計</strong>：功能分離，易於維護和測試</li>
+                <li><strong>統一介面</strong>：所有資料載入函數返回 DataFrame</li>
+                <li><strong>完整測試</strong>：包含單元測試確保程式碼品質</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
